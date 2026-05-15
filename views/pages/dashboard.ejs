@@ -1,0 +1,116 @@
+<%- include("../partials/header") %>
+
+<div class="d-flex">
+
+  <%- include("../partials/sidebar") %>
+
+  <div class="content w-100 p-4">
+
+    <!-- UPDATED: improved hero header section -->
+    <div class="mb-4">
+      <h2 class="fw-bold fs-1">Dashboard</h2>
+      <p class="text-muted">Monitor UV levels at your location</p>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 mb-4">
+      <div class="row align-items-center">
+
+        <div class="col-md-6 text-center">
+          <canvas id="gaugeCanvas" width="250" height="150"></canvas>
+          <div class="mt-2">
+            <span id="uvNumber" class="fs-1 fw-bold"><%= uv %></span>
+            <p id="uvLabel" class="fw-bold mt-1"></p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <form action="/" method="GET">
+
+            <div class="mb-3">
+              <label class="form-label fw-medium">Latitude</label> 
+              <input
+                name="lat"
+                value="<%= lat %>"
+                class="form-control form-control-lg rounded-3"
+                placeholder="e.g. 11.5564"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-medium">Longitude</label> 
+              <input
+                name="lng"
+                value="<%= lng %>"
+                class="form-control form-control-lg rounded-3"
+                placeholder="e.g. 104.9282"
+              />
+            </div>
+
+            <button class="btn btn-primary btn-lg w-100 rounded-3">Check UV</button> 
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="row g-3">
+
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4 h-100
+          <%= uv <= 2 ? 'bg-success' : uv <= 5 ? 'bg-warning' : uv <= 7 ? 'bg-orange' : 'bg-danger' %>
+          text-white">
+          <div class="d-flex align-items-center gap-3">
+            <div>
+              <% if (uv <= 2) { %>
+                <h5 class="mb-1">Low protection needed</h5>
+                <p class="mb-0 small">Minimal sun protection required</p>
+              <% } else if (uv <= 5) { %>
+                <h5 class="mb-1">Moderate — wear sunscreen</h5>
+                <p class="mb-0 small">SPF 30+ recommended</p>
+              <% } else if (uv <= 7) { %>
+                <h5 class="mb-1">High — sunscreen required</h5>
+                <p class="mb-0 small">Avoid midday sun, wear SPF 50+</p>
+              <% } else { %>
+                <h5 class="mb-1">Very high — stay indoors</h5>
+                <p class="mb-0 small">Avoid sun exposure entirely</p>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4 h-100">
+          <h6 class="fw-bold mb-3">UV Index Scale</h6>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2 d-flex align-items-center gap-2">
+              <span style="width:12px;height:12px;border-radius:50%;background:#4CAF50;display:inline-block;"></span>
+              <span class="text-muted small">0-2: Low</span>
+            </li>
+            <li class="mb-2 d-flex align-items-center gap-2">
+              <span style="width:12px;height:12px;border-radius:50%;background:#FFC107;display:inline-block;"></span>
+              <span class="text-muted small">3-5: Moderate</span>
+            </li>
+            <li class="mb-2 d-flex align-items-center gap-2">
+              <span style="width:12px;height:12px;border-radius:50%;background:#FF9800;display:inline-block;"></span>
+              <span class="text-muted small">6-7: High</span>
+            </li>
+            <li class="mb-2 d-flex align-items-center gap-2">
+              <span style="width:12px;height:12px;border-radius:50%;background:#F44336;display:inline-block;"></span>
+              <span class="text-muted small">8-10: Very high</span>
+            </li>
+            <li class="d-flex align-items-center gap-2">
+              <span style="width:12px;height:12px;border-radius:50%;background:#9C27B0;display:inline-block;"></span>
+              <span class="text-muted small">11+: Extreme</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script> window.uvValue = <%= uv %>; </script>
+<%- include("../partials/footer") %>

@@ -1,0 +1,109 @@
+<%- include("../partials/header") %>
+
+  <div class="d-flex">
+
+    <%- include("../partials/sidebar") %>
+
+      <div class="content w-100 p-4">
+
+        <div class="mb-4">
+          <h2 class="fw-bold fs-1">UV Index Information</h2>
+          <p class="text-muted">Understanding ultraviolet radiation levels</p>
+        </div>
+
+        <div class="card border-0 shadow-lg p-4 mb-4 rounded-5">
+          <h3 class="fw-bold">What is the UV Index?</h3>
+          <p class="text-muted">The UV Index is a number that shows how strong the sun’s UV rays are in a certain place
+            on a certain day.
+            It helps people know how much sun protection they need.
+            The UV Index starts from 0 (low) and goes to 11 or more (extreme). The higher the number, the faster the
+            sun can damage your skin and eyes.
+          </p>
+        </div>
+
+        <!-- low uv -->
+        <div class="d-flex align-items-start gap-4 border rounded-4 p-3 bg-white shadow mb-3">
+          <div class="rounded-3 p-4" style="background-color: #2ecc71;"></div>
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <h5 class="mb-0 fw-bold">Low</h5>
+              <span class="badge rounded-pill bg-light text-muted" style="font-size: 15px;">0-2</span>
+            </div>
+            <p class="text-muted mb-2">Minimal protection needed</p>
+            <ul class="text-muted mb-0 bullet-point" style="font-size: 14px;">
+              <li>Wear sunglasses on bright days</li>
+              <li>Use SPF 15+ if outside for extended periods</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- moderate uv -->
+        <div class="d-flex align-items-start gap-4 border rounded-4 p-3 bg-white shadow mb-3">
+          <div class="rounded-3 p-4" style="background-color: #E4D329;"></div>
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <h5 class="mb-0 fw-bold">Moderate</h5>
+              <span class="badge rounded-pill bg-light text-muted" style="font-size: 15px;">3-5</span>
+            </div>
+            <p class="text-muted mb-2">Take precautions</p>
+            <ul class="text-muted mb-0 bullet-point" style="font-size: 14px;">
+              <li>Wear sunglasses and use SPF 30+ sunscreen</li>
+              <li>Seek shade during midday hours</li>
+              <li>Cover up with clothing</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- high uv -->
+        <div class="d-flex align-items-start gap-4 border rounded-4 p-3 bg-white shadow mb-3">
+          <div class="rounded-3 p-4" style="background-color: #F59E0B;"></div>
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <h5 class="mb-0 fw-bold">High</h5>
+              <span class="badge rounded-pill bg-light text-muted" style="font-size: 15px;">6-7</span>
+            </div>
+            <p class="text-muted mb-2">Protection essential</p>
+            <ul class="text-muted mb-0 bullet-point" style="font-size: 14px;">
+              <li>Reduce sun exposure between 10am-4am </li>
+              <li>Wear protective clothing and a wide brimmed hat</li>
+              <li>Use SPF 30+ sunscreen generously</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- very high uv -->
+        <div class="d-flex align-items-start gap-4 border rounded-4 p-3 bg-white shadow mb-3">
+          <div class="rounded-3 p-4" style="background-color: #C9996B;"></div>
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <h5 class="mb-0 fw-bold">Very High</h5>
+              <span class="badge rounded-pill bg-light text-muted" style="font-size: 15px;">8-10</span>
+            </div>
+            <p class="text-muted mb-2">Extra Protection required</p>
+            <ul class="text-muted mb-0 bullet-point" style="font-size: 14px;">
+              <li>Avoid sun exposure between 10am-4pm</li>
+              <li>Seek shade and wear protective clothing</li>
+              <li>Apply SPF 5-+ sunscreen every 2 hours</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- extream uv -->
+        <div class="d-flex align-items-start gap-4 border rounded-4 p-3 bg-white shadow mb-3">
+          <div class="rounded-3 p-4" style="background-color: #FF0000;"></div>
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <h5 class="mb-0 fw-bold">Extream</h5>
+              <span class="badge rounded-pill bg-light text-muted" style="font-size: 15px;">11+</span>
+            </div>
+            <p class="text-muted mb-2">Take all precautions</p>
+            <ul class="text-muted mb-0 bullet-point" style="font-size: 14px;">
+              <li>Avoid outdoor activities if possible</li>
+              <li>Stay in shade, wear full protective clothing</li>
+              <li>Use SPF 50+ sunscreen and reapply frequently</li>
+            </ul>
+          </div>
+        </div>
+
+        <%- include("../partials/footer") %>
+      </div>

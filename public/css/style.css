@@ -1,0 +1,74 @@
+* {
+   font-family: "Roboto", sans-serif;
+
+}
+
+body {
+  background: #f4f8fc;
+}
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: linear-gradient(180deg, #2563eb, #1e40af);
+  color: white;
+  position: fixed;
+}
+
+.nav-link {
+  color: white;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.sub-text {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.card-custom {
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.content {
+  margin-left: 260px;
+  padding: 20px;
+}
+
+.guage {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: conic-gradient(green, yellow, orange, red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+}
+
+.guage span {
+  background: white;
+  padding: 25px;
+  border-radius: 50%;
+}
+
+.bullet-point {
+  padding-left: 0;
+  list-style: none;
+}
+
+.bullet-point li::before {
+  content: "· ";
+  color: #3498db;
+  font-size: 22px;
+}
